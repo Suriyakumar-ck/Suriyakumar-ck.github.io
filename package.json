@@ -1,1 +1,8 @@
-{"name":"suriya-orbit","version":"1.0.0","private":true,"scripts":{"start":"node server.cjs","build":"node build.mjs"}}
+{
+  "name": "suriya-night-studio",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node build.mjs"
+  }
+}
