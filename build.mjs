@@ -39,7 +39,7 @@ const timeline=[
 ['2019 – 2021','POPE Professional Acoustics','Analyst · Coimbatore','I prepared SQL and Excel data, built KPI dashboards and helped test, document and deploy reports in Power BI Service.'],
 ['Education','Amrita School of Engineering','B.Tech · Computer Science and Engineering · 2019','I also completed the Certified Business Analyst using Power BI course with Edureka in 2022.']]
 
-const logo='<svg viewBox="0 0 82 42" width="62" fill="currentColor" aria-hidden="true"><path d="M12 3H49L40 12H17L15 17H36L28 38H0L4 29H22L24 25H3Z"/><path fill="#63faff" d="M45 15L57 3H81L77 12H59L49 21L46 29H71L60 38H32Z"/></svg>'
+const logo='<svg viewBox="0 0 82 42" width="62" fill="currentColor" aria-hidden="true"><path d="M12 3H49L40 12H17L15 17H36L28 38H0L4 29H22L24 25H3Z"/><path fill="#ec764a" d="M45 15L57 3H81L77 12H59L49 21L46 29H71L60 38H32Z"/></svg>'
 const arrow='<svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg>'
 const action=(href,label)=>'<a class="action" href="'+href+'">'+label+arrow+'</a>'
 const names={index:'Studio',work:'Projects',about:'About',experience:'Experience',contact:'Contact'}
@@ -54,36 +54,26 @@ function page(id,name,body){
  <body class="${home?'home':'inner'}" data-page="${id}">
  <header><a href="index.html" aria-label="Suriya CK home" class="brand">${logo}</a>
  <nav id="links">${Object.entries(names).slice(0,4).map(([key,label])=>'<a '+(current===key?'aria-current="page"':'')+' href="'+key+'.html">'+label+'</a>').join('')}</nav>
- <div class="tools">${home?'<button id="sound" title="Rain sound" aria-label="Rain sound" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>':''}${action('contact.html','Contact')}<button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"></button></div></header>
+ <div class="tools">${home?'<button id="sound" title="Ambient sound" aria-label="Ambient sound" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>':''}${action('contact.html','Contact')}<button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"></button></div></header>
  <main id="main">${body}</main>
  ${home?'':'<footer>'+action('index.html','Back to studio')+action(linkedin,'LinkedIn')+action(github,'GitHub')+'</footer>'}
  <div id="cut" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
  </body></html>`)
 }
 writeFileSync('mark.svg',logo.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"').replace('currentColor','white'))
-const glyphs=[
-'<circle cx="24" cy="15" r="9"/><path d="M7 43Q7 29 24 29T41 43Z"/>',
-'<path d="M4 39V10H20L25 16H44V39Z M5 21H43"/>',
-'<rect x="4" y="14" width="40" height="27" rx="3"/><path d="M16 14V7H32V14 M5 24Q24 32 43 24M24 25V32"/>']
 function monitor(i,key){
- const lines=Array.from({length:17},(_,j)=>'<path d="M-10 '+(70+j*2)+' Q55 '+(10+j*6)+' 115 '+(65+j*2)+' T230 '+(55+j*3)+' T350 '+(70+j)+'"/>').join('')
- return `<a class="monitor ${key}" href="${key}.html"><div class="glass">
- <svg class="waves" viewBox="0 0 320 100" preserveAspectRatio="none" stroke="currentColor" stroke-width=".55" fill="none" aria-hidden="true">${lines}</svg>
- <small>0${i+1} /</small>${arrow}<svg aria-hidden="true" class="symbol" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">${glyphs[i]}</svg>
- <b>${names[key]}</b><i></i></div></a>`
+ return `<a class="monitor ${key}" href="${key}.html"><div class="glass"><b>${names[key]}</b>${arrow}</div></a>`
 }
 const room=`
 <div id="boot"><div>${logo}<div class="load"><i></i></div><span>STUDIO &nbsp; / &nbsp; <output>00%</output></span></div><button>Skip intro ↗</button></div>
 <section id="trip"><div id="frame">
  <div id="lens"><div id="world">
- <img class="sky" alt="" src="art/loft.webp" fetchpriority="high">
- <canvas id="rain" aria-hidden="true"></canvas>
- <div class="headline"><h1 aria-label="Suriya CK">${[...'SURIYA CK'].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')}</h1>
+ <img class="sky"   alt="" src="art/sun.webp" fetchpriority="high">
+ <canvas id="dust" aria-hidden="true"></canvas>
+ <div class="headline"><h1 aria-label="Suriya CK">${[...'Suriya CK'].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')}</h1>
  <p>Power BI Developer &amp; Administrator</p></div>
  ${monitor(0,'about')}${monitor(1,'work')}${monitor(2,'experience')}
- <div id="keys" aria-hidden="true">${'<i></i>'.repeat(70)}</div>
- <button id="turbo" title="Toggle turbo" aria-label="Turbo mode" aria-pressed="false"><i class="jet"></i><i class="jet"></i><img src="art/turbine.webp" alt=""><div class="rotor"><i></i></div><em>TURBO</em></button>
- <img id="pilot" src="art/pilot.webp" alt="">
+ <button id="turbo" title="Toggle turbo" aria-label="Turbo mode" aria-pressed="false"><i></i></button>
  </div></div>
  <div class="hud"><span><i></i> Coimbatore &nbsp; <time></time></span><a href="work.html"><b>↓</b> Scroll to explore</a><button id="motion" aria-pressed="true">Motion on</button></div>
  <div class="warp" aria-hidden="true"></div>
@@ -100,7 +90,7 @@ page('about','About',`<section class="split"><article><div class="eyeline">01 &n
 <p class="lead">I build Power BI reports and look after the systems that keep them running.</p>
 <p>At a speaker factory in Coimbatore, I worked with production and sales data. At Capgemini, I saw how quickly a useful dashboard loses its value when a gateway fails or a team can’t open it.</p>
 <p>That’s why I work on both sides of a report, from the SQL behind a measure to who gets access and when the data refreshes.</p>
-<h2>After hours</h2><p>I cook, play Valorant and watch anime. Lately I’ve been experimenting with AI and learning where Fabric and Azure fit into my BI work.</p>${action('experience.html','Experience')}</article><img src="art/profile.webp" alt="Illustration of a late evening at the desk"></section>`)
+<h2>After hours</h2><p>I cook, play Valorant and watch anime. Lately I’ve been experimenting with AI and learning where Fabric and Azure fit into my BI work.</p>${action('experience.html','Experience')}</article><img src="art/dawn.webp" alt="Illustration of golden hour at the desk"></section>`)
 page('experience','Experience',`<section><div class="eyeline">03 &nbsp; / &nbsp; Career</div><h1>Experience</h1><p class="lead">5+ years in reporting, Power BI administration and team leadership.</p>
 ${timeline.map(([time,co,role,s])=>`<article class="entry"><small>${time}</small><div><h2>${co}</h2><strong>${role}</strong><p>${s}</p></div></article>`).join('')}
 ${action('contact.html','Get in touch')}</section>`)
@@ -114,4 +104,5 @@ for(const [i,p] of projects.entries()){
 }
 if(existsSync('generated.json'))for(const old of JSON.parse(readFileSync('generated.json')))if(/^project-[a-z0-9-]+\.html$/.test(old)&&!files.includes(old)&&existsSync(old)&&readFileSync(old,'utf8').includes('id="main"'))unlinkSync(old)
 writeFileSync('generated.json',JSON.stringify(files))
+
 

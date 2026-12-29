@@ -99,7 +99,7 @@ function rush(){
  setTimeout(()=>{noise.disconnect(f);g.disconnect()},1000)
 }
 if(home){
- const lens=$('#lens'),world=$('#world'),frame=$('#frame'),pilot=$('#pilot'),rain=$('#rain'),pen=rain.getContext('2d')
+ const lens=$('#lens'),world=$('#world'),frame=$('#frame'),rain=$('#dust'),pen=rain.getContext('2d')
  const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})
  function tick(){$('time').textContent=clock.format(new Date())+' IST'}
  tick();setInterval(tick,15000)
@@ -109,21 +109,21 @@ if(home){
   $('#turbo').setAttribute('aria-pressed',high)
   if(!paused){rush();gsap.fromTo('.warp',{opacity:.9,scale:.7},{opacity:0,scale:1.7,duration:.72})}
  }
- const drops=Array.from({length:220},()=>[Math.random(),Math.random(),Math.random()])
+ const drops=Array.from({length:64},()=>[Math.random(),Math.random(),Math.random()])
  let w,h,d,targets={},mobile,tracker,mx=0,my=0,last=0
  const view={x:0,y:0}
  function shower(now){
   if(paused||progress>.6||document.hidden||now-last<32)return
-  const speed=document.body.classList.contains('boost')?2.9:1
+  const speed=document.body.classList.contains('boost')?5:1
   const dt=Math.min(now-last,80);last=now
   pen.clearRect(0,0,rain.width,rain.height)
-  pen.strokeStyle='#b9faff55';pen.lineWidth=.7;pen.beginPath()
+  pen.fillStyle='#fff4c4aa';pen.beginPath()
   for(const a of drops){
-   a[1]=(a[1]+dt*.00085*(.5+a[2])*speed)%1
+   a[1]=(1+a[1]-dt*.000043*(.5+a[2])*speed)%1
    const x=a[0]*rain.width,y=a[1]*rain.height
-   pen.moveTo(x,y);pen.lineTo(x-2,y+speed*(3+14*a[2]))
+   pen.fillRect(x+Math.sin(9*a[1]+a[0]*8)*18,y,.6+a[2]*2,1+a[2])
   }
-  pen.stroke()
+  
  }
  gsap.ticker.add((t,dt)=>{
   shower(t*1000)
@@ -140,30 +140,32 @@ if(home){
   return {el,pt,s,width,height,angle}
  }
  function layout(){
-  w=frame.clientWidth;h=frame.clientHeight;mobile=w/h<.97;d=Math.max(w*.83,h*1.18)
+  w=frame.clientWidth;h=frame.clientHeight;mobile=w/h<.98;d=Math.max(w*.83,h*1.18)
   lens.style.perspective=d+'px'
-  const sw=mobile?Math.max(w*1.16,h*1.25):w*1.045
-  place('.sky',.5,.496,-d*.76,sw,h*1.04)
-  place('#rain',.5,.37,-d*.54,w*1.06,h*.77)
-  rain.width=Math.min(1100,w);rain.height=rain.width*h*.73/w
-  const size=Math.min(w*(mobile?.156:.092),h*.174)
-  place('.headline',.5,mobile?.244:.266,-d*.32,w,0).el.style.fontSize=size+'px'
-  const side=mobile?.286:.207,center=mobile?.378:.264
-  for(const [key,x,r,a] of [['about',mobile?.15:.224,side,19],['work',mobile?.5:.477,center,0],['experience',mobile?.85:.73,side,-19]]){
-   const ht=mobile?Math.min(h*.191,w*.367)*(a?.85:1):Math.min(h*.292,w*r*.67)*(a?.9:1)
-   const p=place('.'+key,x,(mobile?.491:.708-ht/2/h),a?d*.044:0,w*r,ht,a)
-   p.el.style.fontSize=Math.min(ht*.143,w*r*(mobile?.105:.091))+'px'
+  const art=$('.sky')
+  const source=mobile?'art/dawn.webp':'art/sun.webp'
+  if(art.getAttribute('src')!==source)art.src=source
+  const sw=w*1.03,sh=Math.max(h*1.03,w/(mobile?.79:2.14))
+  const X=x=>.5+(x-.5)*sw/w,Y=y=>.5+(y-.5)*sh/h
+  place('.sky',.5,.5,0,sw,sh)
+  place('#dust',.5,.46,d*.22,w*1.1,h*.94)
+  rain.width=Math.min(1100,w);rain.height=rain.width*h/w
+  const size=Math.min(w*(mobile?.192:.116),h*.198)
+  place('.headline',.5,mobile?.275:.255,d*.105,w,0).el.style.fontSize=size+'px'
+  const displays=mobile?
+   [['about',.194,.589,.222,.052,6],['work',.478,.612,.30,.094,0],['experience',.752,.612,.216,.089,-6]]:
+   [['about',.239,.54,.211,.084,5],['work',.493,.591,.263,.19,0],['experience',.745,.594,.195,.17,-5]]
+  for(const [key,x,y,r,height,a] of displays){
+   const ht=sh*height
+   const p=place('.'+key,X(x),Y(y),1,sw*r,ht,0)
+   p.el.style.fontSize=Math.min(ht*.72,w*r*(key==='experience'?.184:key==='work'?.178:.197))+'px'
    const rad=a*Math.PI/180,len=d*Math.min(p.width/w,p.height/h)*p.s*.82
    const end=p.pt.clone().add(new Vector3(Math.sin(rad)*len,0,Math.cos(rad)*len))
    end.z=d-end.z
    const sign=a>0?-1:1
    targets[key]={angle:a,curve:new CubicBezierCurve3(new Vector3(),new Vector3(sign*w*.11,-h*.098,d*.32),new Vector3(end.x*1.15,end.y*.7,d*.46),end)}
   }
-  const pw=mobile?Math.min(w*.78,h*.41):Math.min(h*.513,w*.298)
-  place('#pilot',mobile?.348:.335,1.032-pw*.576/h,d*.48,pw,0)
-  const tw=mobile?Math.min(w*.33,h*.204):Math.min(w*.159,h*.305)
-  place('#turbo',mobile?.833:.908,(mobile?.865:.839)-tw*.75/h,d*.129,tw,0).el.style.fontSize=tw*.084+'px'
-  place('#keys',mobile?.48:.548,.839,d*.24,w*(mobile?.48:.224),h*.132,0,'rotateX(64deg)')
+  place('#turbo',X(mobile?.916:.928),Y(.602),1,sw*(mobile?.055:.061),sh*(mobile?.045:.129))
   render(progress)
  }
  const clamp=gsap.utils.clamp(0,1)
@@ -172,7 +174,7 @@ if(home){
   const {angle,curve}=targets[key],pos=curve.getPoint(t),arc=Math.sin(t*Math.PI)
   const yaw=-angle*t+arc*(angle?Math.sign(angle)*9:-4)
   world.style.transform='translateZ('+d+'px) rotateZ('+arc*(angle>0?5:-4)+'deg) rotateY('+yaw+'deg) translate3d('+(-pos.x+view.x*(1-t))+'px,'+(-pos.y+view.y*(1-t))+'px,'+(pos.z-d)+'px)'
-  pilot.style.opacity=clamp(1.68-t*3.25)
+  
   $('.headline').style.opacity=clamp(1-t*3.4)
   $('.hud').style.opacity=clamp(1-t*4)
   $('.hud').style.pointerEvents=t>.26?'none':'auto'
@@ -232,7 +234,7 @@ if(home){
   intro.to('#boot>div',{opacity:0,scale:1.3,duration:.19})
   .to(boot,{clipPath:'polygon(0 0,100% 0,100% 0,0 0)',duration:.62,ease:'power4.inOut'},.12)
   .from(lens,{scale:1.25,duration:1.3,ease:'expo.out'},.3)
-  .from('.glass',{scaleY:.008,opacity:.15,stagger:.075,duration:.38,ease:'power4.out'},.53)
+  .from('.glass',{y:12,opacity:0,clearProps:'transform,opacity',stagger:.075,duration:.38,ease:'power4.out'},.53)
   .from('.headline span',{yPercent:55,opacity:0,duration:.43,stagger:.04,ease:'power3.out'},.56)
   .from('.headline p,header,.hud',{opacity:0,duration:.45,stagger:.075,clearProps:'opacity'},.84)
  }
@@ -281,4 +283,5 @@ if(!home&&!paused){
  gsap.from('h1',{xPercent:-9,duration:.9,ease:'expo.out'})
  for(const item of all('.entry,.detail,.tile'))gsap.from(item,{y:55,opacity:0,duration:.7,clearProps:'all',scrollTrigger:{trigger:item,start:'top 97%',once:true}})
 }
+
 

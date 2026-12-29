@@ -1,4 +1,4 @@
-# Suriya CK • Night Studio
+# Suriya CK • Golden Hour
 
 With Node.js installed, extract the ZIP, open the folder containing server.cjs, type cmd in the Windows Explorer address bar and press Enter. Run node server.cjs or npm start. Open the localhost URL printed in the terminal. Stop with Ctrl+C. No install or internet connection is required for the site itself.
 
@@ -12,10 +12,11 @@ The generated HTML is ready for static hosting. Use a web server, as ES modules 
 
 ## Credits
 
-The room, seated character, turbine, profile illustration and five project covers are AI-generated art for this portfolio. Covers are illustrations. They do not depict actual client sites or live property listings. The two analytics projects are works in progress. Interactive samples use fictional data and do not place orders. The sound is generated with Web Audio. No reel footage, audio or characters were imported.
+The two original, illustrated golden-hour room scenes and five project covers are AI-generated art for this portfolio. Covers are illustrations. They do not depict actual client sites or live property listings. The two analytics projects are works in progress. Interactive samples use fictional data and do not place orders. The sound is generated with Web Audio. No reel footage, audio or characters were imported.
 
 - [Three.js r180](https://github.com/mrdoob/three.js/tree/r180/build) supplies vector and cubic Bézier camera math for CSS perspective. MIT notice in lib/THREE-LICENSE.txt.
 - [GSAP and ScrollTrigger 3.13](https://github.com/greensock/GSAP/tree/3.13.0/dist) run timelines, cuts and scroll progress. See original headers and [GSAP license](https://gsap.com/standard-license/).
 - [Lenis 1.3](https://github.com/darkroomengineering/lenis/tree/v1.3.0/packages/core) supplies wheel smoothing, compiled to ES modules. MIT notice in lib/LENIS-LICENSE.txt.
-- [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope), [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono) and [Tomorrow](https://github.com/google/fonts/tree/main/ofl/tomorrow) are self-hosted with SIL Open Font License notices in art/.
+- [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope), [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono) and [Instrument Serif](https://github.com/google/fonts/tree/main/ofl/instrumentserif) are self-hosted with SIL Open Font License notices in art/.
+
 
