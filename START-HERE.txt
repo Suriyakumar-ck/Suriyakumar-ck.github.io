@@ -1,6 +1,15 @@
-Suriya CK / After Dark
-Open a terminal in this folder. Run: node server.cjs
-Visit http://localhost:3001 or the address printed by the server.
-Press Ctrl+C to stop. No npm install is needed.
-Use the arrow buttons or swipe to change scenes.
-For project updates edit projects.json and run node build.mjs, then restart.
+SURIYA CK   /   ORBIT
+
+1. Extract the whole ZIP. Open the Suriya-Orbit folder.
+2. Click the File Explorer address bar, type cmd and press Enter.
+3. Run     node server.cjs
+4. Open the exact localhost address printed in the terminal.
+   Leave the window open while browsing. Press Ctrl+C to stop.
+
+No npm install required. If another site is running on 3000, this one will use the next free port.
+
+Try dragging the sculpture, then scroll through it. Use Work for a direct project list.
+For the full experience use Chrome or Edge with hardware acceleration.
+If reduced motion is enabled, the site intentionally shows the quiet version.
+
+Project updates are explained in README.md.
