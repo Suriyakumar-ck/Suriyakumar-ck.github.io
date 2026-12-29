@@ -16,7 +16,7 @@ No private study records, employer data or credentials are published. Case studi
 
 ## Update projects
 
-Open index.html in a browser to preview the site locally. The published pages run without a framework, third-party scripts or a package install.
+Run node server.cjs and visit http://localhost:3001 (or the printed address) to preview the site locally. The published pages run without a framework, third-party scripts or a package install.
 
 1. Edit projects.json. Duplicate an object to add a project, or delete an object to remove one. Use a unique lowercase slug with letters, digits and hyphens. Keep the two projects you want featured first.
 2. Set title, category, status, tools, intro, body and note. The category generates the filter. Set art to factory, query, food, shop or house. Optional url is a repository name on the Suriyakumar-ck account.
@@ -26,4 +26,5 @@ Keep the manufacturing and sql slugs to retain the two interactive examples. Tho
 
 ## Design and accessibility
 
-The cube illustration and project artwork are original SVG drawings. Native transitions honor reduced motion. The design uses system fonts. No screenshots, third-party logos, recordings or employer data are included. External GitHub and LinkedIn links open only on request.
+The illustrated scenes were generated for this portfolio. Project motifs use original SVG artwork. Native transitions honor reduced motion. Anton is bundled under the SIL Open Font License in OFL.txt. Other type uses system fonts. No screenshots, third-party logos, recordings or employer data are included. External GitHub and LinkedIn links open only on request.
+
