@@ -68,14 +68,18 @@ const room=`
 <div id="boot"><div>${logo}<div class="load"><i></i></div><span>STUDIO &nbsp; / &nbsp; <output>00%</output></span></div><button>Skip intro ↗</button></div>
 <section id="trip"><div id="frame">
  <div id="lens"><div id="world">
- <img class="sky"   alt="" src="art/sun.webp" fetchpriority="high">
- <canvas id="dust" aria-hidden="true"></canvas>
+ <img class="sky"   alt="" src="art/room.webp" fetchpriority="high">
+ <canvas id="stage" aria-hidden="true"></canvas>
+ <button id="lamp" aria-label="Desk lamp" aria-pressed="true" title="Switch lamp"></button>
+ <button id="pet" aria-label="Pet the cat" title="Pet the cat"></button>
+ <button id="type" aria-label="Try the keyboard" title="Try the keyboard"></button>
+ <span id="heart" aria-live="polite"></span>
  <div class="headline"><h1 aria-label="Suriya CK">${[...'Suriya CK'].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')}</h1>
  <p>Power BI Developer &amp; Administrator</p></div>
  ${monitor(0,'about')}${monitor(1,'work')}${monitor(2,'experience')}
  <button id="turbo" title="Toggle turbo" aria-label="Turbo mode" aria-pressed="false"><i></i></button>
  </div></div>
- <div class="hud"><span><i></i> Coimbatore &nbsp; <time></time></span><a href="work.html"><b>↓</b> Scroll to explore</a><button id="motion" aria-pressed="true">Motion on</button></div>
+ <div class="hud"><span><i></i> Coimbatore &nbsp; <time></time></span><a href="work.html"><b>↓</b> Scroll into projects</a><button id="motion" aria-pressed="true">Motion on</button></div>
  <div class="warp" aria-hidden="true"></div>
  </div></section>`
 const gallery=`<section class="archive"><div class="eyeline">02 &nbsp; / &nbsp; Selected work</div><h1>Projects</h1>
@@ -84,7 +88,7 @@ const gallery=`<section class="archive"><div class="eyeline">02 &nbsp; / &nbsp; 
  <div class="photo"><img loading="lazy" src="art/${p.art}.webp" alt=""><small>${pad(i+1)} / ${p.status}</small></div>
  <h2>${p.title}${arrow}</h2><p>${p.tools}</p></a>`).join('')}</div>
  ${action('experience.html','See experience')}</section>`
-page('index','Power BI Developer & Administrator',room+gallery.replaceAll('h1','h2'))
+page('index','Power BI Developer & Administrator',room)
 page('work','Projects',gallery)
 page('about','About',`<section class="split"><article><div class="eyeline">01 &nbsp; / &nbsp; About me</div><h1>Suriya CK</h1>
 <p class="lead">I build Power BI reports and look after the systems that keep them running.</p>
@@ -104,5 +108,6 @@ for(const [i,p] of projects.entries()){
 }
 if(existsSync('generated.json'))for(const old of JSON.parse(readFileSync('generated.json')))if(/^project-[a-z0-9-]+\.html$/.test(old)&&!files.includes(old)&&existsSync(old)&&readFileSync(old,'utf8').includes('id="main"'))unlinkSync(old)
 writeFileSync('generated.json',JSON.stringify(files))
+
 
 

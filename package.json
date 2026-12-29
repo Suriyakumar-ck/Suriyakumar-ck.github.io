@@ -1,1 +1,1 @@
-{"name":"suriya-golden-hour","private":true,"scripts":{"start":"node server.cjs","build":"node build.mjs"}}
+{"name":"suriya-living-studio","private":true,"scripts":{"start":"node server.cjs","build":"node build.mjs"}}

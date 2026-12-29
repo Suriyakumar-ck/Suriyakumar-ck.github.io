@@ -1,5 +1,5 @@
 import {Lenis} from './lib/lenis.js'
-import {Vector3,CubicBezierCurve3} from './lib/three.core.min.js'
+ 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const menu=$('#menu'),nav=$('nav')
@@ -11,7 +11,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()})
 function motion(){
  document.body.classList.toggle('paused',paused)
  lenis?.destroy();lenis=null
- if(!paused){
+ if(!paused&&!home){
   lenis=new Lenis({lerp:.105,autoRaf:true})
   lenis.on('scroll',ScrollTrigger.update)
  }
@@ -99,128 +99,67 @@ function rush(){
  setTimeout(()=>{noise.disconnect(f);g.disconnect()},1000)
 }
 if(home){
- const lens=$('#lens'),world=$('#world'),frame=$('#frame'),rain=$('#dust'),pen=rain.getContext('2d')
+ const lens=$('#lens'),world=$('#world'),frame=$('#frame')
  const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})
  function tick(){$('time').textContent=clock.format(new Date())+' IST'}
  tick();setInterval(tick,15000)
  $('#sound').onclick=audio
+
+ let engine
+ const state={x:0,y:0,light:1,boost:false,paused,zoom:0,key:'work',hover:'',purr:0,tap:0}
+ const loadScene=import('./desk.js').then(m=>m.createDesk(state)).then(instance=>{
+  engine=instance;world.classList.add('live')
+ }).catch(err=>console.warn('Simplified studio',err))
+ const aim=(x,y)=>{if(!paused&&!busy)gsap.to(state,{x,y,duration:.85,overwrite:'auto',ease:'power3.out'})}
+ frame.onpointermove=e=>{if(e.pointerType==='mouse')aim(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)}
+ frame.onpointerleave=()=>aim(0,0)
+ for(const a of all('.monitor')){
+  a.onpointerenter=a.onfocus=()=>{state.hover=a.getAttribute('href').split('.')[0]}
+  a.onpointerleave=a.onblur=()=>state.hover=''
+ }
  $('#turbo').onclick=()=>{
-  const high=document.body.classList.toggle('boost')
-  $('#turbo').setAttribute('aria-pressed',high)
-  if(!paused){rush();gsap.fromTo('.warp',{opacity:.9,scale:.7},{opacity:0,scale:1.7,duration:.72})}
+  state.boost=!state.boost
+  $('#turbo').setAttribute('aria-pressed',state.boost)
+  if(!paused){rush();gsap.fromTo('.warp',{opacity:.8,scale:.7},{opacity:0,scale:1.7,duration:.65})}
  }
- const drops=Array.from({length:64},()=>[Math.random(),Math.random(),Math.random()])
- let w,h,d,targets={},mobile,tracker,mx=0,my=0,last=0
- const view={x:0,y:0}
- function shower(now){
-  if(paused||progress>.6||document.hidden||now-last<32)return
-  const speed=document.body.classList.contains('boost')?5:1
-  const dt=Math.min(now-last,80);last=now
-  pen.clearRect(0,0,rain.width,rain.height)
-  pen.fillStyle='#fff4c4aa';pen.beginPath()
-  for(const a of drops){
-   a[1]=(1+a[1]-dt*.000043*(.5+a[2])*speed)%1
-   const x=a[0]*rain.width,y=a[1]*rain.height
-   pen.fillRect(x+Math.sin(9*a[1]+a[0]*8)*18,y,.6+a[2]*2,1+a[2])
-  }
-  
+ $('#lamp').onclick=()=>{
+  const on=world.classList.toggle('dim')
+  $('#lamp').setAttribute('aria-pressed',!on)
+  gsap.to(state,{light:on?0:1,duration:paused?0:.4,overwrite:'auto'})
  }
- gsap.ticker.add((t,dt)=>{
-  shower(t*1000)
-  if(paused||busy||progress)return
-  const blend=1-Math.exp(-dt/144)
-  if(Math.abs(mx-view.x)+Math.abs(my-view.y)<.04)return
-  view.x+=(mx-view.x)*blend;view.y+=(my-view.y)*blend
-  world.style.transform='translate3d('+view.x+'px,'+view.y+'px,0)'
- })
- function place(selector,x,y,z,width,height,angle=0,extra=''){
-  const el=$(selector),s=(d-z)/d,pt=new Vector3((x-.5)*w*s,(y-.5)*h*s,z)
-  Object.assign(el.style,{width:width+'px',height:height?height+'px':'auto',
-   transform:'translate3d('+pt.x+'px,'+pt.y+'px,'+z+'px) translate(-50%,-50%) rotateY('+angle+'deg) '+extra+' scale('+s+')'})
-  return {el,pt,s,width,height,angle}
+ $('#pet').onclick=()=>{
+  const heart=$('#heart')
+  heart.textContent='♥'
+  gsap.fromTo(heart,{opacity:1,y:0,scale:.75},{opacity:0,y:paused?0:-54,scale:1.3,duration:1.6,overwrite:true})
+  state.purr=performance.now()
  }
- function layout(){
-  w=frame.clientWidth;h=frame.clientHeight;mobile=w/h<.98;d=Math.max(w*.83,h*1.18)
-  lens.style.perspective=d+'px'
-  const art=$('.sky')
-  const source=mobile?'art/dawn.webp':'art/sun.webp'
-  if(art.getAttribute('src')!==source)art.src=source
-  const sw=w*1.03,sh=Math.max(h*1.03,w/(mobile?.79:2.14))
-  const X=x=>.5+(x-.5)*sw/w,Y=y=>.5+(y-.5)*sh/h
-  place('.sky',.5,.5,0,sw,sh)
-  place('#dust',.5,.46,d*.22,w*1.1,h*.94)
-  rain.width=Math.min(1100,w);rain.height=rain.width*h/w
-  const size=Math.min(w*(mobile?.192:.116),h*.198)
-  place('.headline',.5,mobile?.275:.255,d*.105,w,0).el.style.fontSize=size+'px'
-  const displays=mobile?
-   [['about',.194,.589,.222,.052,6],['work',.478,.612,.30,.094,0],['experience',.752,.612,.216,.089,-6]]:
-   [['about',.239,.54,.211,.084,5],['work',.493,.591,.263,.19,0],['experience',.745,.594,.195,.17,-5]]
-  for(const [key,x,y,r,height,a] of displays){
-   const ht=sh*height
-   const p=place('.'+key,X(x),Y(y),1,sw*r,ht,0)
-   p.el.style.fontSize=Math.min(ht*.72,w*r*(key==='experience'?.184:key==='work'?.178:.197))+'px'
-   const rad=a*Math.PI/180,len=d*Math.min(p.width/w,p.height/h)*p.s*.82
-   const end=p.pt.clone().add(new Vector3(Math.sin(rad)*len,0,Math.cos(rad)*len))
-   end.z=d-end.z
-   const sign=a>0?-1:1
-   targets[key]={angle:a,curve:new CubicBezierCurve3(new Vector3(),new Vector3(sign*w*.11,-h*.098,d*.32),new Vector3(end.x*1.15,end.y*.7,d*.46),end)}
-  }
-  place('#turbo',X(mobile?.916:.928),Y(.602),1,sw*(mobile?.055:.061),sh*(mobile?.045:.129))
-  render(progress)
- }
- const clamp=gsap.utils.clamp(0,1)
- render=(t,key='work')=>{
-  progress=t
-  const {angle,curve}=targets[key],pos=curve.getPoint(t),arc=Math.sin(t*Math.PI)
-  const yaw=-angle*t+arc*(angle?Math.sign(angle)*9:-4)
-  world.style.transform='translateZ('+d+'px) rotateZ('+arc*(angle>0?5:-4)+'deg) rotateY('+yaw+'deg) translate3d('+(-pos.x+view.x*(1-t))+'px,'+(-pos.y+view.y*(1-t))+'px,'+(pos.z-d)+'px)'
-  
-  $('.headline').style.opacity=clamp(1-t*3.4)
-  $('.hud').style.opacity=clamp(1-t*4)
-  $('.hud').style.pointerEvents=t>.26?'none':'auto'
-  const wipe=clamp((t-.82)/.18)
-  frame.style.opacity=busy?clamp((1-t)*7):1
-  frame.style.visibility=!busy&&t>=1?'hidden':'visible'
-  frame.style.clipPath=!mobile&&wipe>0&&!busy?'polygon(0 '+(wipe*123)+'%,100% '+(wipe*123-23)+'%,100% 100%,0 100%)':'none'
-  const archive=$('.archive')
-  archive.style.opacity=busy?0:paused||wipe>0?1:0
-  archive.style.clipPath=mobile||paused||wipe===1?'none':'polygon(0 0,100% 0,100% '+((wipe*123-23)*h/100)+'px,0 '+((wipe*123)*h/100)+'px)'
-  archive.style.pointerEvents=paused||t>.94?'auto':'none'
-  archive.style.transform='translateY('+(paused||mobile?0:-(1-wipe)*h*.252)+'px)'
-  if(mobile&&!paused&&!busy){
-   frame.style.opacity=clamp(1-wipe*2)
-   archive.style.opacity=clamp(wipe*2-1)
-  }
-  archive.inert=!paused&&t<.94;world.inert=t>.94
-  if(!busy)$('.warp').style.opacity=clamp((t-.42)*2)*clamp((1-t)*5)
- }
- function track(){
-  tracker?.kill()
-  layout()
-  if(!paused)tracker=ScrollTrigger.create({trigger:'#trip',start:'top top',end:'bottom bottom',onUpdate:s=>{if(!busy)render(s.progress)}})
-  else render(0)
+ $('#type').onclick=()=>state.tap=performance.now()
+ function preference(){
+  state.paused=paused
   $('#motion').textContent=paused?'Motion off':'Motion on'
   $('#motion').setAttribute('aria-pressed',!paused)
  }
- $('#motion').onclick=()=>{paused=!paused;sessionStorage.setItem('motion',paused?'off':'on');motion();track();ScrollTrigger.refresh()}
- track()
- addEventListener('resize',layout)
- addEventListener('pointermove',e=>{
-  if(paused||busy||progress||e.pointerType!=='mouse')return
-  mx=(.5-e.clientX/w)*16;my=(.5-e.clientY/h)*9
-
+ preference()
+ $('#motion').onclick=()=>{paused=!paused;sessionStorage.setItem('motion',paused?'off':'on');motion();preference()}
+ let wheel=0,last=0,down
+ function enter(){if(!busy&&!nav.classList.contains('open')&&!$('#boot'))$('.monitor.work').click()}
+ frame.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.deltaY<=0)return
+  wheel=performance.now()-last<250?wheel+e.deltaY:e.deltaY;last=performance.now()
+  if(wheel>52||e.deltaMode)enter()
+ },{passive:true})
+ frame.ontouchstart=e=>down=e.touches[0].clientY
+ frame.ontouchend=e=>{if(down-e.changedTouches[0].clientY>65)enter()}
+ addEventListener('keydown',e=>{
+  if(e.key==='PageDown'||(e.key==='ArrowDown'&&e.target===document.body))enter()
  })
- const onScroll=()=>{
-  document.body.classList.toggle('down',scrollY>h*.85)
-  if(!paused&&scrollY>h*1.27)nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='work.html'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
-  else nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='index.html'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
- }
- onScroll();addEventListener('scroll',onScroll)
+ render=()=>{state.zoom=0;gsap.set('.headline,.hud',{clearProps:'opacity,transform'});gsap.set('.sky',{clearProps:'scale'})}
  fly=key=>{
-  const v={t:key==='work'?progress:0}
-  gsap.to(v,{t:1,duration:1.07,ease:'power2.inOut',onUpdate:()=>render(v.t,key)})
-  gsap.fromTo('.warp',{scale:.55,opacity:0},{scale:1.4,opacity:.78,duration:.48,delay:.34,ease:'power3.in'})
-  rush()
+  rush();state.key=key
+  gsap.to(state,{zoom:1,duration:1.08,ease:'power2.inOut'})
+  gsap.to('.headline,.hud',{opacity:0,y:-24,duration:.31})
+  gsap.to('.sky',{scale:1.25,duration:1})
+  if(!engine)gsap.to(world,{scale:2.5,transformOrigin:key==='work'?'50% 55%':key==='about'?'25% 55%':'74% 55%',duration:1})
  }
  const boot=$('#boot'),skip=$('#boot button')
  let done=false
@@ -239,16 +178,16 @@ if(home){
   .from('.headline p,header,.hud',{opacity:0,duration:.45,stagger:.075,clearProps:'opacity'},.84)
  }
  skip.onclick=()=>start(true)
- if(paused||sessionStorage.getItem('started'))start()
+ if(paused||sessionStorage.getItem('started'))loadScene.finally(()=>start())
  else{
-  const tasks=[...all('#world img').map(i=>i.decode()),document.fonts.ready]
+  const tasks=[...all('#world img').map(i=>i.decode()),document.fonts.ready,loadScene]
   let count=0
   for(const task of tasks)Promise.resolve(task).catch(()=>{}).then(()=>{
    const t=++count/tasks.length
    gsap.to('.load i',{scaleX:t,duration:.31});$('#boot output').textContent=Math.round(t*100)+'%'
    if(t===1)setTimeout(()=>start(),480)
   })
-  setTimeout(()=>start(true),3700)
+  setTimeout(()=>start(true),5200)
  }
 }
 
@@ -261,9 +200,9 @@ document.addEventListener('click',e=>{
  e.preventDefault()
  if(busy)return
  const id=a.getAttribute('href').split('.')[0]
- if(home&&id==='index'){lenis.scrollTo(0);return}
+ if(home&&id==='index'){window.scrollTo(0,0);return}
  busy=true
- lenis.stop()
+ lenis?.stop()
  const camera=home&&progress<.68&&['work','about','experience'].includes(id)
  const label={work:'Projects',experience:'Experience',about:'About',index:'Studio',contact:'Contact'}[id]||a.querySelector('h2')?.textContent||'Project'
  if(camera)fly(id)
@@ -276,12 +215,13 @@ document.addEventListener('click',e=>{
 })
 addEventListener('pageshow',e=>{if(e.persisted){
  busy=false;cut.style.display='none';gsap.set('#cut i,#cut b',{clearProps:'all'});lenis?.start()
- if(home){gsap.set('.warp',{clearProps:'all'});render(paused?0:Math.min(1,scrollY/Math.max(1,$('#trip').offsetHeight-$('#frame').offsetHeight)))}
+ if(home){gsap.set('.warp,#world',{clearProps:'all'});render(paused?0:Math.min(1,scrollY/Math.max(1,$('#trip').offsetHeight-$('#frame').offsetHeight)))}
 }})
 if(!home&&!paused){
  gsap.from('main',{clipPath:'polygon(0 0,100% 0,100% 0,0 12%)',duration:.77,clearProps:'clipPath',ease:'power4.out'})
  gsap.from('h1',{xPercent:-9,duration:.9,ease:'expo.out'})
  for(const item of all('.entry,.detail,.tile'))gsap.from(item,{y:55,opacity:0,duration:.7,clearProps:'all',scrollTrigger:{trigger:item,start:'top 97%',once:true}})
 }
+
 
 
