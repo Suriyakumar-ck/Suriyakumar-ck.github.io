@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "manufacturing",
+    "title": "Manufacturing Intelligence",
+    "category": "Analytics",
+    "status": "In development",
+    "tools": "Power BI · SQL Server · DAX",
+    "intro": "Where does a production line lose output, and what should a supervisor look at first?",
+    "body": "This independent case study uses a fictional acoustics factory. I’m designing a shared model for production, quality, sales and inventory so that an executive summary and a shift report can use the same definitions.",
+    "note": "The working example below compares units that passed inspection with the production target. Switch lines to see how a small change in the reject rate affects the final shortfall.",
+    "url": "manufacturing-intelligence",
+    "art": "factory"
+  },
+  {
+    "slug": "sql",
+    "title": "Acoustics Sales Lab",
+    "category": "Analytics",
+    "status": "In progress",
+    "tools": "T-SQL · SQL Server",
+    "intro": "A small sales database for testing how analytical queries behave before the results reach a dashboard.",
+    "body": "The first lab starts with a fictional acoustics business. The repository includes a setup script and practice exercises for working through filters and totals in SQL Server.",
+    "note": "The example below shows why the definition of a sale matters. Change the filter and compare the totals. The browser uses a small illustrative dataset. The full practice scripts live on GitHub.",
+    "url": "sql-for-data-analytics",
+    "art": "query"
+  },
+  {
+    "slug": "hi-look",
+    "title": "Hi-Look Overseas",
+    "category": "Web",
+    "status": "Storefront",
+    "tools": "E-commerce · Mobile design",
+    "intro": "An online shop for Indian sarees, jewellery, crochet and handicrafts.",
+    "body": "The owner needed to update the catalogue without editing code. I built a mobile storefront with an admin panel for adding and removing products.",
+    "note": "A shopper looking for earrings can narrow the collection by category, price and stock. Burgundy, cream and gold carry across the filters and product pages, with arches and lattice patterns inspired by Indian craft.",
+    "art": "shop"
+  },
+  {
+    "slug": "kitchen",
+    "title": "Home Kitchen",
+    "category": "Web",
+    "status": "Ordering interface",
+    "tools": "Scroll animation · Menu design",
+    "intro": "A South Indian party menu that takes visitors from a view of Earth to the dinner table.",
+    "body": "A kolam opens around the globe. As the visitor scrolls, the view travels over South India, through the clouds and down to the food. Each dish sits on a different saree.",
+    "note": "Guests build a party list from 37 dishes. The list gives the kitchen the details it needs to prepare a quote, so guests can plan an order before discussing price.",
+    "art": "food"
+  },
+  {
+    "slug": "property",
+    "title": "Property Desk",
+    "category": "Web",
+    "status": "Personal project",
+    "tools": "Real estate · Interface design",
+    "intro": "A personal interface I built to help me sell properties.",
+    "body": "I was both the person building the interface and the person using it. The question guiding the project was simple. What would I want in front of me when talking to a prospective buyer?",
+    "note": "I’ve kept actual listings, locations and buyer details private. The architectural illustration is a study for this portfolio.",
+    "art": "house"
+  }
+]
