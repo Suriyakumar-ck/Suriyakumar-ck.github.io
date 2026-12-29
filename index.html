@@ -4,25 +4,32 @@
  <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lib/lenis.css">
  <script>document.documentElement.className='js'</script><script defer src="lib/gsap.js"></script><script defer src="lib/ScrollTrigger.js"></script><script type="module" src="site.js"></script></head>
  <body class="home" data-page="index">
- <header><a href="index.html" aria-label="Suriya CK home" class="brand"><svg viewBox="0 0 82 42" width="62" fill="currentColor" aria-hidden="true"><path d="M12 3H49L40 12H17L15 17H36L28 38H0L4 29H22L24 25H3Z"/><path fill="#ec764a" d="M45 15L57 3H81L77 12H59L49 21L46 29H71L60 38H32Z"/></svg></a>
+ <header><a href="index.html" aria-label="Suriya CK home" class="brand"><svg viewBox="0 0 82 42" width="62" fill="currentColor" aria-hidden="true"><path d="M12 3H49L40 12H17L15 17H36L28 38H0L4 29H22L24 25H3Z"/><path fill="#ff9955" d="M45 15L57 3H81L77 12H59L49 21L46 29H71L60 38H32Z"/></svg></a>
  <nav id="links"><a aria-current="page" href="index.html">Studio</a><a  href="work.html">Projects</a><a  href="about.html">About</a><a  href="experience.html">Experience</a></nav>
  <div class="tools"><button id="sound" title="Ambient sound" aria-label="Ambient sound" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><a class="action" href="contact.html">Contact<svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a><button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"></button></div></header>
  <main id="main">
-<div id="boot"><div><svg viewBox="0 0 82 42" width="62" fill="currentColor" aria-hidden="true"><path d="M12 3H49L40 12H17L15 17H36L28 38H0L4 29H22L24 25H3Z"/><path fill="#ec764a" d="M45 15L57 3H81L77 12H59L49 21L46 29H71L60 38H32Z"/></svg><div class="load"><i></i></div><span>STUDIO &nbsp; / &nbsp; <output>00%</output></span></div><button>Skip intro ↗</button></div>
+<div id="boot"><div><svg viewBox="0 0 82 42" width="62" fill="currentColor" aria-hidden="true"><path d="M12 3H49L40 12H17L15 17H36L28 38H0L4 29H22L24 25H3Z"/><path fill="#ff9955" d="M45 15L57 3H81L77 12H59L49 21L46 29H71L60 38H32Z"/></svg><div class="load"><i></i></div><span>SURIYA CK &nbsp; / &nbsp; <output>00%</output></span></div><button>Skip intro ↗</button></div>
 <section id="trip"><div id="frame">
  <div id="lens"><div id="world">
- <img class="sky"   alt="" src="art/room.webp" fetchpriority="high">
+ <img class="sky"   alt="" src="art/film.webp" fetchpriority="high">
  <canvas id="stage" aria-hidden="true"></canvas>
  <button id="lamp" aria-label="Desk lamp" aria-pressed="true" title="Switch lamp"></button>
  <button id="pet" aria-label="Pet the cat" title="Pet the cat"></button>
  <button id="type" aria-label="Try the keyboard" title="Try the keyboard"></button>
  <span id="heart" aria-live="polite"></span>
- <div class="headline"><h1 aria-label="Suriya CK"><span>S</span><span>u</span><span>r</span><span>i</span><span>y</span><span>a</span><span>&nbsp;</span><span>C</span><span>K</span></h1>
+ <div class="headline"><div class="kicker"><i></i> Business Intelligence</div><h1 aria-label="Suriya CK"><span>S</span><span>u</span><span>r</span><span>i</span><span>y</span><span>a</span><span>&nbsp;</span><span>C</span><span>K</span></h1>
  <p>Power BI Developer &amp; Administrator</p></div>
  <a class="monitor about" href="about.html"><div class="glass"><b>About</b><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></div></a><a class="monitor work" href="work.html"><div class="glass"><b>Projects</b><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></div></a><a class="monitor experience" href="experience.html"><div class="glass"><b>Experience</b><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></div></a>
  <button id="turbo" title="Toggle turbo" aria-label="Turbo mode" aria-pressed="false"><i></i></button>
  </div></div>
- <div class="hud"><span><i></i> Coimbatore &nbsp; <time></time></span><a href="work.html"><b>↓</b> Scroll into projects</a><button id="motion" aria-pressed="true">Motion on</button></div>
+ <aside id="deck" hidden aria-label="Project browser">
+ <button id="exit" aria-label="Return to studio">← Studio</button>
+ <button id="prev" aria-label="Previous project">←</button>
+ <a id="caseLink" href="work.html" aria-live="polite">View project</a>
+ <button id="next" aria-label="Next project">→</button>
+ <a href="work.html">All projects ↗</a></aside>
+ <script type="application/json" id="data">[{"slug":"manufacturing","title":"Manufacturing Intelligence","art":"factory","tools":"Power BI · SQL Server · DAX","status":"In development"},{"slug":"sql","title":"Acoustics Sales Lab","art":"query","tools":"T-SQL · SQL Server","status":"In progress"},{"slug":"hi-look","title":"Hi-Look Overseas","art":"shop","tools":"E-commerce · Mobile design","status":"Storefront"},{"slug":"kitchen","title":"Home Kitchen","art":"food","tools":"Scroll animation · Menu design","status":"Ordering interface"},{"slug":"property","title":"Property Desk","art":"house","tools":"Real estate · Interface design","status":"Personal project"}]</script>
+ <div class="hud"><span><i></i> Coimbatore &nbsp; <time></time></span><a href="work.html"><b>↓</b> Scroll to explore</a><button id="motion" aria-pressed="true">Motion on</button></div>
  <div class="warp" aria-hidden="true"></div>
  </div></section></main>
  

@@ -39,7 +39,7 @@ const timeline=[
 ['2019 – 2021','POPE Professional Acoustics','Analyst · Coimbatore','I prepared SQL and Excel data, built KPI dashboards and helped test, document and deploy reports in Power BI Service.'],
 ['Education','Amrita School of Engineering','B.Tech · Computer Science and Engineering · 2019','I also completed the Certified Business Analyst using Power BI course with Edureka in 2022.']]
 
-const logo='<svg viewBox="0 0 82 42" width="62" fill="currentColor" aria-hidden="true"><path d="M12 3H49L40 12H17L15 17H36L28 38H0L4 29H22L24 25H3Z"/><path fill="#ec764a" d="M45 15L57 3H81L77 12H59L49 21L46 29H71L60 38H32Z"/></svg>'
+const logo='<svg viewBox="0 0 82 42" width="62" fill="currentColor" aria-hidden="true"><path d="M12 3H49L40 12H17L15 17H36L28 38H0L4 29H22L24 25H3Z"/><path fill="#ff9955" d="M45 15L57 3H81L77 12H59L49 21L46 29H71L60 38H32Z"/></svg>'
 const arrow='<svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg>'
 const action=(href,label)=>'<a class="action" href="'+href+'">'+label+arrow+'</a>'
 const names={index:'Studio',work:'Projects',about:'About',experience:'Experience',contact:'Contact'}
@@ -65,21 +65,28 @@ function monitor(i,key){
  return `<a class="monitor ${key}" href="${key}.html"><div class="glass"><b>${names[key]}</b>${arrow}</div></a>`
 }
 const room=`
-<div id="boot"><div>${logo}<div class="load"><i></i></div><span>STUDIO &nbsp; / &nbsp; <output>00%</output></span></div><button>Skip intro ↗</button></div>
+<div id="boot"><div>${logo}<div class="load"><i></i></div><span>SURIYA CK &nbsp; / &nbsp; <output>00%</output></span></div><button>Skip intro ↗</button></div>
 <section id="trip"><div id="frame">
  <div id="lens"><div id="world">
- <img class="sky"   alt="" src="art/room.webp" fetchpriority="high">
+ <img class="sky"   alt="" src="art/film.webp" fetchpriority="high">
  <canvas id="stage" aria-hidden="true"></canvas>
  <button id="lamp" aria-label="Desk lamp" aria-pressed="true" title="Switch lamp"></button>
  <button id="pet" aria-label="Pet the cat" title="Pet the cat"></button>
  <button id="type" aria-label="Try the keyboard" title="Try the keyboard"></button>
  <span id="heart" aria-live="polite"></span>
- <div class="headline"><h1 aria-label="Suriya CK">${[...'Suriya CK'].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')}</h1>
+ <div class="headline"><div class="kicker"><i></i> Business Intelligence</div><h1 aria-label="Suriya CK">${[...'Suriya CK'].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')}</h1>
  <p>Power BI Developer &amp; Administrator</p></div>
  ${monitor(0,'about')}${monitor(1,'work')}${monitor(2,'experience')}
  <button id="turbo" title="Toggle turbo" aria-label="Turbo mode" aria-pressed="false"><i></i></button>
  </div></div>
- <div class="hud"><span><i></i> Coimbatore &nbsp; <time></time></span><a href="work.html"><b>↓</b> Scroll into projects</a><button id="motion" aria-pressed="true">Motion on</button></div>
+ <aside id="deck" hidden aria-label="Project browser">
+ <button id="exit" aria-label="Return to studio">← Studio</button>
+ <button id="prev" aria-label="Previous project">←</button>
+ <a id="caseLink" href="work.html" aria-live="polite">View project</a>
+ <button id="next" aria-label="Next project">→</button>
+ <a href="work.html">All projects ↗</a></aside>
+ <script type="application/json" id="data">${JSON.stringify(projects.map(({slug,title,art,tools,status})=>({slug,title,art,tools,status})))}</script>
+ <div class="hud"><span><i></i> Coimbatore &nbsp; <time></time></span><a href="work.html"><b>↓</b> Scroll to explore</a><button id="motion" aria-pressed="true">Motion on</button></div>
  <div class="warp" aria-hidden="true"></div>
  </div></section>`
 const gallery=`<section class="archive"><div class="eyeline">02 &nbsp; / &nbsp; Selected work</div><h1>Projects</h1>
@@ -94,7 +101,7 @@ page('about','About',`<section class="split"><article><div class="eyeline">01 &n
 <p class="lead">I build Power BI reports and look after the systems that keep them running.</p>
 <p>At a speaker factory in Coimbatore, I worked with production and sales data. At Capgemini, I saw how quickly a useful dashboard loses its value when a gateway fails or a team can’t open it.</p>
 <p>That’s why I work on both sides of a report, from the SQL behind a measure to who gets access and when the data refreshes.</p>
-<h2>After hours</h2><p>I cook, play Valorant and watch anime. Lately I’ve been experimenting with AI and learning where Fabric and Azure fit into my BI work.</p>${action('experience.html','Experience')}</article><img src="art/dawn.webp" alt="Illustration of golden hour at the desk"></section>`)
+<h2>After hours</h2><p>I cook, play Valorant and watch anime. Lately I’ve been experimenting with AI and learning where Fabric and Azure fit into my BI work.</p>${action('experience.html','Experience')}</article><img src="art/pocket.webp" alt="The listening room at sunset"></section>`)
 page('experience','Experience',`<section><div class="eyeline">03 &nbsp; / &nbsp; Career</div><h1>Experience</h1><p class="lead">5+ years in reporting, Power BI administration and team leadership.</p>
 ${timeline.map(([time,co,role,s])=>`<article class="entry"><small>${time}</small><div><h2>${co}</h2><strong>${role}</strong><p>${s}</p></div></article>`).join('')}
 ${action('contact.html','Get in touch')}</section>`)
@@ -108,6 +115,7 @@ for(const [i,p] of projects.entries()){
 }
 if(existsSync('generated.json'))for(const old of JSON.parse(readFileSync('generated.json')))if(/^project-[a-z0-9-]+\.html$/.test(old)&&!files.includes(old)&&existsSync(old)&&readFileSync(old,'utf8').includes('id="main"'))unlinkSync(old)
 writeFileSync('generated.json',JSON.stringify(files))
+
 
 
 

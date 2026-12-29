@@ -1,1 +1,1 @@
-{"name":"suriya-living-studio","private":true,"scripts":{"start":"node server.cjs","build":"node build.mjs"}}
+{"name":"suriya-listening-room","private":true,"scripts":{"start":"node server.cjs","build":"node build.mjs"}}

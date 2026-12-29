@@ -106,12 +106,12 @@ if(home){
  $('#sound').onclick=audio
 
  let engine
- const state={x:0,y:0,light:1,boost:false,paused,zoom:0,key:'work',hover:'',purr:0,tap:0}
+ const state={index:0,x:0,y:0,light:1,boost:false,paused,zoom:0,key:'work',hover:'',purr:0,tap:0}
  const loadScene=import('./desk.js').then(m=>m.createDesk(state)).then(instance=>{
   engine=instance;world.classList.add('live')
  }).catch(err=>console.warn('Simplified studio',err))
  const aim=(x,y)=>{if(!paused&&!busy)gsap.to(state,{x,y,duration:.85,overwrite:'auto',ease:'power3.out'})}
- frame.onpointermove=e=>{if(e.pointerType==='mouse')aim(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)}
+ frame.onpointermove=e=>{if(e.pointerType==='mouse'&&!state.zoom)aim(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)}
  frame.onpointerleave=()=>aim(0,0)
  for(const a of all('.monitor')){
   a.onpointerenter=a.onfocus=()=>{state.hover=a.getAttribute('href').split('.')[0]}
@@ -142,18 +142,19 @@ if(home){
  preference()
  $('#motion').onclick=()=>{paused=!paused;sessionStorage.setItem('motion',paused?'off':'on');motion();preference()}
  let wheel=0,last=0,down
- function enter(){if(!busy&&!nav.classList.contains('open')&&!$('#boot'))$('.monitor.work').click()}
+ function enter(){if(!state.zoom&&!busy&&!nav.classList.contains('open')&&!$('#boot'))$('.monitor.work').click()}
  frame.addEventListener('wheel',e=>{
-  if(e.ctrlKey||e.deltaY<=0)return
+  if(e.deltaY< -45&&document.body.classList.contains('zoomed')){back();return}
+  if(e.ctrlKey||e.deltaY<=0||state.zoom)return
   wheel=performance.now()-last<250?wheel+e.deltaY:e.deltaY;last=performance.now()
   if(wheel>52||e.deltaMode)enter()
  },{passive:true})
  frame.ontouchstart=e=>down=e.touches[0].clientY
- frame.ontouchend=e=>{if(down-e.changedTouches[0].clientY>65)enter()}
+ frame.ontouchend=e=>{if(down-e.changedTouches[0].clientY>65)enter();else if(down-e.changedTouches[0].clientY< -65)back()}
  addEventListener('keydown',e=>{
   if(e.key==='PageDown'||(e.key==='ArrowDown'&&e.target===document.body))enter()
  })
- render=()=>{state.zoom=0;gsap.set('.headline,.hud',{clearProps:'opacity,transform'});gsap.set('.sky',{clearProps:'scale'})}
+ render=()=>{focusing=false;deck.hidden=true;world.inert=false;document.body.classList.remove('zoomed');state.zoom=0;gsap.set('.headline,.hud',{clearProps:'opacity,transform'});gsap.set('.sky',{clearProps:'scale'})}
  fly=key=>{
   rush();state.key=key
   gsap.to(state,{zoom:1,duration:1.08,ease:'power2.inOut'})
@@ -161,6 +162,44 @@ if(home){
   gsap.to('.sky',{scale:1.25,duration:1})
   if(!engine)gsap.to(world,{scale:2.5,transformOrigin:key==='work'?'50% 55%':key==='about'?'25% 55%':'74% 55%',duration:1})
  }
+ const deck=$('#deck'),projects=JSON.parse($('#data').textContent)
+ let focusing=false
+ function pick(inc){
+  if(!projects.length)return
+  state.index=(state.index+projects.length+inc)%projects.length
+  const item=projects[state.index]
+  $('#caseLink').href='project-'+item.slug+'.html'
+  $('#caseLink').textContent=item.title+' ↗'
+ }
+ function back(){
+  if(!focusing||busy)return
+  focusing=false;deck.hidden=true;world.inert=false
+  document.body.classList.remove('zoomed')
+  gsap.to(state,{zoom:0,duration:.88,overwrite:true,ease:'power3.inOut',onComplete:()=>$('.monitor.work').focus({preventScroll:true})})
+  gsap.to('.headline,.hud',{opacity:1,y:0,duration:.35,delay:.48,overwrite:true})
+ }
+ $('.monitor.work').addEventListener('click',e=>{
+  if(!engine||paused||busy||!projects.length||e.metaKey||e.ctrlKey||e.shiftKey)return
+  e.preventDefault();e.stopPropagation()
+  if(focusing)return
+  focusing=true;pick(0);state.key='work';rush()
+  gsap.to('.headline,.hud',{opacity:0,y:-25,duration:.3,overwrite:true})
+  gsap.to(state,{zoom:1,duration:1.29,overwrite:true,ease:'power3.inOut',onComplete:()=>{
+   if(!focusing)return
+   document.body.classList.add('zoomed');deck.hidden=false;world.inert=true
+   gsap.fromTo(deck,{opacity:0,y:10},{opacity:1,y:0,duration:.25})
+   $('#caseLink').focus({preventScroll:true})
+  }})
+ })
+ $('#prev').onclick=()=>pick(-1);$('#next').onclick=()=>pick(1);$('#exit').onclick=back
+ document.addEventListener('keydown',e=>{
+  if(!focusing)return
+  if(e.key==='Escape')back()
+  if(e.key==='ArrowLeft')pick(-1)
+  if(e.key==='ArrowRight')pick(1)
+ })
+ $('.brand').addEventListener('click',()=>back())
+ $('nav a').addEventListener('click',()=>back())
  const boot=$('#boot'),skip=$('#boot button')
  let done=false
  function start(skipNow=false){
@@ -203,7 +242,7 @@ document.addEventListener('click',e=>{
  if(home&&id==='index'){window.scrollTo(0,0);return}
  busy=true
  lenis?.stop()
- const camera=home&&progress<.68&&['work','about','experience'].includes(id)
+ const camera=home&&!document.body.classList.contains('zoomed')&&progress<.68&&['work','about','experience'].includes(id)
  const label={work:'Projects',experience:'Experience',about:'About',index:'Studio',contact:'Contact'}[id]||a.querySelector('h2')?.textContent||'Project'
  if(camera)fly(id)
  cut.style.display='grid';$('#cut b').textContent=label
@@ -222,6 +261,7 @@ if(!home&&!paused){
  gsap.from('h1',{xPercent:-9,duration:.9,ease:'expo.out'})
  for(const item of all('.entry,.detail,.tile'))gsap.from(item,{y:55,opacity:0,duration:.7,clearProps:'all',scrollTrigger:{trigger:item,start:'top 97%',once:true}})
 }
+
 
 
 
